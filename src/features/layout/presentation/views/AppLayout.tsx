@@ -20,6 +20,7 @@ export default function AppLayout({ initialSection = "hero" }: AppLayoutProps) {
     if (typeof window !== 'undefined') {
       const newUrl = sectionId === 'hero' ? '/' : `/${sectionId}`;
       window.history.pushState({}, '', newUrl);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
   }, []);
 

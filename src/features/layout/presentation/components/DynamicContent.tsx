@@ -26,11 +26,17 @@ export default function DynamicContent({ activeSection, onNavigate }: DynamicCon
   const handleExperienceSelect = (experience: Experience) => {
     console.log('🎯 Experience selected:', experience.position);
     setSelectedExperience(experience);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
   };
 
   const handleBackToExperiences = () => {
     console.log('🔙 Back to experiences');
     setSelectedExperience(null);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
   };
 
   // Memoizar los componentes para evitar recreaciones
