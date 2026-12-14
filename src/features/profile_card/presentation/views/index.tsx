@@ -22,7 +22,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
       transition={{ duration: 0.6 }}
       className="w-full"
     >
-      <Card className="w-full max-w-5xl mx-auto bg-gray-950/50 backdrop-blur-md border border-gray-800">
+      <Card className="w-full max-w-5xl mx-auto glass-card">
         <CardBody className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row items-center gap-8">
             
@@ -98,8 +98,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
               transition={{ delay: 0.6 }}
             >
               <Button 
-                className="font-bold py-6 text-lg text-white shadow-lg shadow-blue-900/20"
-                style={{ backgroundColor: 'var(--color-blue-400)' }}
+                className="font-bold py-6 text-lg liquid-tactile--accent rounded-2xl shadow-lg shadow-black/25"
                 onPress={() => onNavigate?.('contact')}
               >
                 Contact Me

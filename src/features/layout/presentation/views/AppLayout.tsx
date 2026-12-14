@@ -25,13 +25,13 @@ export default function AppLayout({ initialSection = "hero" }: AppLayoutProps) {
 
   return (
     <Providers>
-        <div id="container" className="bg-black min-h-screen">
+        <div id="container" className="min-h-screen">
           <FloatingNavbar
             activeSection={activeSection}
             onSectionChange={handleSectionChange}
         />
         <div className="max-w-6xl mx-auto px-4">
-          <div className="pt-24 pb-12">
+          <div className="pt-6 sm:pt-24 pb-28 sm:pb-12">
             <DynamicContent activeSection={activeSection} onNavigate={handleSectionChange} />
           </div>
         </div>
