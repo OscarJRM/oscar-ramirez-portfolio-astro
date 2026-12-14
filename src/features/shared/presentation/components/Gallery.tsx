@@ -25,7 +25,7 @@ export function Gallery({ images, projectTitle }: GalleryProps) {
             className="cursor-pointer group relative"
             onClick={() => setSelectedImage(src)}
           >
-            <Card className="bg-gray-900/50 border border-gray-800 overflow-hidden">
+            <Card className="glass-card is-interactive !rounded-2xl overflow-hidden">
               <CardBody className="p-0 relative overflow-hidden">
                 <div className="w-full h-64 overflow-hidden">
                   <Image

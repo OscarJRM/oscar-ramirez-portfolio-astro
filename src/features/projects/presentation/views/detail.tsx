@@ -33,10 +33,9 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
           className="mb-8 px-4"
         >
           <Button
-            variant="ghost"
             startContent={<ArrowLeftIcon className="w-4 h-4" />}
             onClick={onBack}
-            className="text-gray-400 hover:text-white"
+            className="liquid-tactile--subtle rounded-full px-4"
           >
             All Projects
           </Button>
@@ -49,7 +48,7 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
           transition={{ delay: 0.1, duration: 0.6 }}
           className="px-4 mb-10"
         >
-          <Card className="bg-gray-900/50 border border-gray-800 overflow-hidden">
+          <Card className="glass-card overflow-hidden">
             <CardBody className="p-0">
               <Image
                 src={project.visualContent.mainImage}
@@ -151,7 +150,7 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
                   title={c.name}
                   description={c.role}
                   icon={c.github ? FaGithub : (c.linkedin ? FaLinkedin : undefined)}
-                  className="bg-gray-800/30"
+                  className=""
                 />
               ))}
             </div>
@@ -172,8 +171,7 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
                 href={project.links.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="bordered"
-                className="text-primary-color border-primary-color hover:bg-primary-color hover:text-white"
+                className="liquid-tactile--accent rounded-2xl font-semibold px-6"
               >
                 Visit Demo
               </Button>
@@ -184,8 +182,7 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="bordered"
-                className="text-primary-color border-primary-color hover:bg-primary-color hover:text-white"
+                className="liquid-tactile--subtle rounded-2xl font-semibold px-6"
               >
                 View Repo
               </Button>

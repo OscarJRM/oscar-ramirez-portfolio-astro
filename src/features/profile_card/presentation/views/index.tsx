@@ -83,7 +83,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-400 hover:text-white transition-colors text-xl"
+                      className="liquid-tactile--subtle p-2.5 rounded-full text-lg text-[var(--ink-2)] hover:text-[var(--ink-1)]"
                     >
                       {link.icon || link.platform}
                     </a>
@@ -110,8 +110,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                 as="a"
                 href="/Oscar_Ramirez_CV.pdf"
                 download="Oscar_Ramirez_CV.pdf"
-                variant="bordered"
-                className="font-semibold py-6 text-lg border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                className="font-semibold py-6 text-lg liquid-tactile--subtle rounded-2xl"
                 startContent={<FaDownload />}
               >
                 Download CV

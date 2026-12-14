@@ -42,10 +42,9 @@ export default function ExperienceDetailFeature({ experience, onBack }: Experien
           className="mb-8 sm:mb-12"
         >
           <Button
-            variant="ghost"
             startContent={<ArrowLeftIcon className="w-4 h-4" />}
             onClick={goBack}
-            className="text-gray-400 hover:text-white"
+            className="liquid-tactile--subtle rounded-full px-4"
           >
             All Experiences
           </Button>
@@ -73,7 +72,7 @@ export default function ExperienceDetailFeature({ experience, onBack }: Experien
           transition={{ delay: 0.4, duration: 0.8 }}
           className=""
         >
-          <Card className="bg-gray-900/50 border border-gray-800">
+          <Card className="glass-card">
             <CardBody className="p-5 sm:p-8">
               {/* Overview Section */}
               <div className="mb-8">
@@ -145,8 +144,7 @@ export default function ExperienceDetailFeature({ experience, onBack }: Experien
                     href={experience.details.company_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="bordered"
-                    className="text-primary-color border-primary-color hover:bg-primary-color hover:text-white"
+                    className="liquid-tactile--accent rounded-2xl font-semibold px-6"
                   >
                     Visit Company Website
                   </Button>

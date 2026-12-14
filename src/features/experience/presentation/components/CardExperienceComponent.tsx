@@ -51,7 +51,7 @@ export default function CardExperienceComponent({ data, index, isInView, onCardC
       className="cursor-pointer"
     >
       <Card 
-        className="p-6 hover:bg-primary_custom-200 transition-all duration-300 cursor-pointer group h-full min-h-[200px]"
+        className="p-6 glass-card is-interactive cursor-pointer group h-full min-h-[200px]"
         onMouseDown={() => console.log('🖱️ Mouse down on card:', data.position)}
         onMouseUp={() => console.log('🖱️ Mouse up on card:', data.position)}
       >

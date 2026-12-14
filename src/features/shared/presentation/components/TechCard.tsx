@@ -11,7 +11,7 @@ interface TechCardProps {
 export const TechCard = ({ title, description, icon: Icon, className = "" }: TechCardProps) => {
   return (
     <Card 
-      className={`p-4 hover:bg-primary_custom-200 transition-all duration-300 cursor-pointer group h-full min-h-[100px] flex flex-col justify-center bg-gray-900/50 border border-gray-800 ${className}`}
+      className={`p-4 glass-card is-interactive !rounded-2xl cursor-pointer group h-full min-h-[100px] flex flex-col justify-center ${className}`}
     >
       <div className="flex items-center gap-4 h-full">
         {Icon && (

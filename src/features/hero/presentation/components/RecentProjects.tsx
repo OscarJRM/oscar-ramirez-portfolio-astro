@@ -41,7 +41,7 @@ export default function RecentProjects({ data, onProjectClick }: RecentProjectsP
               <Card 
                 isPressable={!!onProjectClick}
                 onPress={() => onProjectClick && onProjectClick(project.id)}
-                className={`w-full transition-all duration-300 group ${onProjectClick ? 'cursor-pointer hover:brightness-110 hover:shadow-lg' : ''}`}
+                className={`w-full glass-card overflow-hidden group ${onProjectClick ? 'is-interactive cursor-pointer' : ''}`}
               >
                 <CardBody className="p-0">
                   <motion.div 
