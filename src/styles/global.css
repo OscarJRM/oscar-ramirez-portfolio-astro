@@ -68,10 +68,17 @@ html[data-theme="dark"] {
   --dur-med: 260ms;
 }
 
-html, body {
+html {
+  min-height: 100%;
   background-color: var(--bg-base);
   color: var(--ink-1);
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100%;
+  background-color: transparent !important;
+  color: var(--ink-1);
 }
 
 body::before {
