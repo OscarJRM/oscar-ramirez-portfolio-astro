@@ -48,15 +48,15 @@ html[data-theme="dark"] {
   --seg-thumb: rgba(255, 255, 255, 0.15);
   --seg-thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
-  /* Single Base Accent (Portfolio Ice Blue — WCAG AA >= 4.5:1) */
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
+  /* Single Base Accent (Botanical Leaf Green sampled from avatar plants — WCAG AA >= 4.5:1) */
+  --accent: #7bc62d;
+  --accent-hover: #97d94e;
   --accent-ink: #09090b;
-  --accent-soft: rgba(96, 165, 250, 0.14);
-  --accent-border: rgba(96, 165, 250, 0.32);
+  --accent-soft: rgba(123, 198, 45, 0.14);
+  --accent-border: rgba(123, 198, 45, 0.34);
   --accent-spot-hover: radial-gradient(circle 92px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 72%);
   --accent-spot-press: radial-gradient(circle 108px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.32), transparent 70%);
-  --focus-ring: #60a5fa;
+  --focus-ring: #7bc62d;
 
   /* Concentric Radii & Spring Motion */
   --r-card: 28px;
