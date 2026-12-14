@@ -18,14 +18,14 @@ export const RECENT_PROJECTS_DATA: recent_projects[] = [
   {
     id: "savings_goals",
     title: "Savings Goals",
-    description: "Portfolio Framer Template",
+    description: "Financial savings & goals tracker with automated reminders",
     imageUrl: "/images/savings_goals/0s.png",
-    githubUrl: "https://github.com/OscarJRM"
+    githubUrl: "https://github.com/OscarJRM/saving-goals-app-v1"
   },
   {
     id: "website",
     title: "Website",
-    description: "SaaS Framer Template",
+    description: "Full-stack business web platform",
     imageUrl: "/images/website/w0.png",
     githubUrl: "https://github.com/OscarJRM"
   },

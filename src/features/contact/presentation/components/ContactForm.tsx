@@ -54,13 +54,13 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="pb-16 px-4 md:px-12 bg-black">
+    <section className="pb-16 md:px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-center mb-12 px-4"
+          className="text-center mb-8 sm:mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Get in <span className="text-primary-color">Touch</span>
@@ -75,9 +75,9 @@ export default function ContactForm() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="px-4 mb-12"
+          className="mb-12"
         >
-          <Card className="transition-all duration-300 bg-gray-900/50 border border-gray-800">
+          <Card className="glass-card">
             <CardBody className="p-6 md:p-8">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Name Field */}
@@ -103,7 +103,7 @@ export default function ContactForm() {
                     classNames={{
                       input: "text-white",
                       label: "text-gray-300",
-                      inputWrapper: "border-gray-700 hover:border-gray-500 focus-within:!border-blue-400"
+                      inputWrapper: "border-white/10 hover:border-white/25 focus-within:!border-[var(--accent)]"
                     }}
                   />
                 </motion.div>
@@ -131,7 +131,7 @@ export default function ContactForm() {
                     classNames={{
                       input: "text-white",
                       label: "text-gray-300",
-                      inputWrapper: "border-gray-700 hover:border-gray-500 focus-within:!border-blue-400"
+                      inputWrapper: "border-white/10 hover:border-white/25 focus-within:!border-[var(--accent)]"
                     }}
                   />
                 </motion.div>
@@ -159,7 +159,7 @@ export default function ContactForm() {
                     classNames={{
                       input: "text-white",
                       label: "text-gray-300",
-                      inputWrapper: "border-gray-700 hover:border-gray-500 focus-within:!border-blue-400"
+                      inputWrapper: "border-white/10 hover:border-white/25 focus-within:!border-[var(--accent)]"
                     }}
                   />
                 </motion.div>
@@ -174,8 +174,7 @@ export default function ContactForm() {
                     type="submit"
                     size="lg"
                     isLoading={isSubmitting}
-                    className="w-full font-bold text-white shadow-lg shadow-blue-900/20"
-                    style={{ backgroundColor: 'var(--color-blue-400)' }}
+                    className="w-full font-bold liquid-tactile--accent rounded-2xl shadow-lg shadow-black/25"
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
@@ -199,8 +198,7 @@ export default function ContactForm() {
                     as="a"
                     href="/Oscar_Ramirez_CV.pdf"
                     download="Oscar_Ramirez_CV.pdf"
-                    variant="bordered"
-                    className="font-semibold py-6 px-8 border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                    className="font-semibold py-6 px-8 liquid-tactile--subtle rounded-2xl"
                     startContent={<FaDownload />}
                 >
                     Download CV 
@@ -213,7 +211,7 @@ export default function ContactForm() {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-gray-400 hover:text-white transition-colors text-2xl bg-gray-900 p-3 rounded-full border border-gray-800 hover:border-gray-600"
+                            className="liquid-tactile--subtle text-2xl p-3 rounded-full text-[var(--ink-2)] hover:text-[var(--ink-1)]"
                         >
                             {link.icon || link.platform}
                         </a>

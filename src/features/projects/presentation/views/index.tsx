@@ -3,28 +3,49 @@ import RecentProjects from "../../../hero/presentation/components/RecentProjects
 import ProjectDetailFeature from "./detail";
 import type { DetailedProject } from "../../types/project-detail.interface";
 import { PROJECTS_DETAIL_DATA } from "../../../../constants/projects/projects-detail";
-import ProfileCard from "../../../../components/profile_card";
 
 interface ProjectsPageFeatureProps {
   initialProjectId?: string;
   onNavigate?: (section: string) => void;
+  onClearInitialProject?: () => void;
 }
 
-export default function ProjectsPageFeature({ initialProjectId, onNavigate }: ProjectsPageFeatureProps) {
+export default function ProjectsPageFeature({
+  initialProjectId,
+  onClearInitialProject,
+}: ProjectsPageFeatureProps) {
   const [selectedProject, setSelectedProject] = useState<DetailedProject | null>(null);
 
   const handleProjectClick = (id: string) => {
     const project = PROJECTS_DETAIL_DATA.find(p => p.id === id);
-    if (project) setSelectedProject(project);
+    if (project) {
+      setSelectedProject(project);
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
+    }
   };
 
-  const handleBack = () => setSelectedProject(null);
+  const handleBack = () => {
+    setSelectedProject(null);
+    onClearInitialProject?.();
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  };
 
   useEffect(() => {
-    if (initialProjectId && !selectedProject) {
-      handleProjectClick(initialProjectId);
+    if (initialProjectId) {
+      const project = PROJECTS_DETAIL_DATA.find(p => p.id === initialProjectId);
+      if (project) {
+        setSelectedProject(project);
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }
+      }
+      onClearInitialProject?.();
     }
-  }, [initialProjectId]);
+  }, [initialProjectId, onClearInitialProject]);
 
   const content = useMemo(() => {
     if (selectedProject) {
@@ -35,10 +56,6 @@ export default function ProjectsPageFeature({ initialProjectId, onNavigate }: Pr
 
   return (
     <div>
-      {/* Match Hero's mobile spacing and profile card */}
-      <div className="p-5 md:hidden">
-        <ProfileCard onNavigate={onNavigate} />
-      </div>
       {content}
     </div>
   );

@@ -5,6 +5,7 @@ import { Image } from "@heroui/react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { FaDownload } from "react-icons/fa";
+import { MapPin } from "lucide-react";
 
 interface ProfileCardProps {
   onNavigate?: (section: string) => void;
@@ -22,7 +23,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
       transition={{ duration: 0.6 }}
       className="w-full"
     >
-      <Card className="w-full max-w-5xl mx-auto bg-gray-950/50 backdrop-blur-md border border-gray-800">
+      <Card className="w-full max-w-5xl mx-auto glass-card">
         <CardBody className="p-6 md:p-8">
           <div className="flex flex-col md:flex-row items-center gap-8">
             
@@ -70,8 +71,9 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                 animate={isInView ? { y: 0, opacity: 1 } : { y: 10, opacity: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <span className="flex items-center gap-2">
-                  <span>📍</span> {PROFILE_CARD_DATA.location}
+                <span className="flex items-center gap-1.5">
+                  <MapPin size={15} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>{PROFILE_CARD_DATA.location}</span>
                 </span>
                 <span className="hidden md:inline text-gray-600">•</span>
                 <div className="flex gap-4">
@@ -81,7 +83,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gray-400 hover:text-white transition-colors text-xl"
+                      className="liquid-tactile--subtle p-2.5 rounded-full text-lg text-[var(--ink-2)] hover:text-[var(--ink-1)]"
                     >
                       {link.icon || link.platform}
                     </a>
@@ -98,8 +100,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
               transition={{ delay: 0.6 }}
             >
               <Button 
-                className="font-bold py-6 text-lg text-white shadow-lg shadow-blue-900/20"
-                style={{ backgroundColor: 'var(--color-blue-400)' }}
+                className="font-bold py-6 text-lg liquid-tactile--accent rounded-2xl shadow-lg shadow-black/25"
                 onPress={() => onNavigate?.('contact')}
               >
                 Contact Me
@@ -109,8 +110,7 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                 as="a"
                 href="/Oscar_Ramirez_CV.pdf"
                 download="Oscar_Ramirez_CV.pdf"
-                variant="bordered"
-                className="font-semibold py-6 text-lg border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                className="font-semibold py-6 text-lg liquid-tactile--subtle rounded-2xl"
                 startContent={<FaDownload />}
               >
                 Download CV

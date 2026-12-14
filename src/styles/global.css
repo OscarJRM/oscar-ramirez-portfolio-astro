@@ -1,6 +1,323 @@
 @import "tailwindcss";
 @config "../../tailwind.config.js";
 
+/*
+ * apple-glass-ui v1.4 — Neutral Monochrome Liquid Glass + Optional Single Base Accent
+ * Pure neutral grays (Graphite/Black Titanium) with a single disciplined blue accent.
+ */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #09090b;
+  --bg-mesh:
+    radial-gradient(64rem 38rem at 50% -14%, rgba(255, 255, 255, 0.085), transparent 62%),
+    radial-gradient(50rem 36rem at 86% 94%, rgba(200, 200, 208, 0.05), transparent 60%),
+    radial-gradient(44rem 32rem at 14% 82%, rgba(160, 160, 168, 0.04), transparent 58%),
+    linear-gradient(180deg, #111113 0%, #09090b 52%, #0e0e10 100%);
+  --bottom-fade: rgba(9, 9, 11, 0.88);
+
+  /* Floating Liquid Glass Layer (strictly for floating chrome) */
+  --lg-blur: 16px;
+  --lg-sat: 150%;
+  --lg-fill: rgba(28, 28, 31, 0.78);
+  --lg-rim-hi: rgba(255, 255, 255, 0.30);
+  --lg-rim-mid: rgba(255, 255, 255, 0.085);
+  --lg-rim-lo: rgba(255, 255, 255, 0.14);
+  --lg-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  --lg-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.32);
+
+  /* Tactile Specular Spotlights & Live Lens */
+  --lg-spot-hover: radial-gradient(circle 66px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.035) 58%, transparent 100%);
+  --lg-spot-press: radial-gradient(circle 76px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.075) 56%, transparent 100%);
+  --lg-thumb-press: rgba(255, 255, 255, 0.24);
+  --lg-thumb-press-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+
+  /* Optical Frosted Content Cards (zero backdrop-filter cost) */
+  --card-surface: linear-gradient(180deg, rgba(32, 32, 36, 0.86) 0%, rgba(22, 22, 25, 0.80) 100%);
+  --card-surface-hover: linear-gradient(180deg, rgba(40, 40, 45, 0.92) 0%, rgba(28, 28, 32, 0.88) 100%);
+  --card-border: rgba(255, 255, 255, 0.095);
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px rgba(0, 0, 0, 0.34);
+
+  /* Monochrome Ink */
+  --ink-1: #f5f5f7;
+  --ink-2: #b4b4ba;
+  --ink-3: #8e8e93;
+
+  /* Segmented Control */
+  --seg-track: rgba(255, 255, 255, 0.06);
+  --seg-thumb: rgba(255, 255, 255, 0.15);
+  --seg-thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+  /* Single Base Accent (Botanical Leaf Green sampled from avatar plants — WCAG AA >= 4.5:1) */
+  --accent: #7bc62d;
+  --accent-hover: #97d94e;
+  --accent-ink: #09090b;
+  --accent-soft: rgba(123, 198, 45, 0.14);
+  --accent-border: rgba(123, 198, 45, 0.34);
+  --accent-spot-hover: radial-gradient(circle 92px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 72%);
+  --accent-spot-press: radial-gradient(circle 108px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.32), transparent 70%);
+  --focus-ring: #7bc62d;
+
+  /* Concentric Radii & Spring Motion */
+  --r-card: 28px;
+  --r-inner: 16px;
+  --r-pill: 9999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-liquid: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --dur-fast: 170ms;
+  --dur-med: 260ms;
+}
+
+html, body {
+  background-color: var(--bg-base);
+  color: var(--ink-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bg-mesh);
+  transform: translateZ(0);
+}
+
 .text-primary-color {
-    color: var(--color-blue-400);
+  color: var(--accent);
+}
+
+/* Floating Liquid Glass Primitive (strictly for floating chrome) */
+.liquid-glass {
+  position: relative;
+  background: var(--lg-fill);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat));
+  box-shadow: var(--lg-sheen), var(--lg-shadow);
+  isolation: isolate;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    var(--lg-rim-hi) 0%,
+    var(--lg-rim-mid) 40%,
+    transparent 62%,
+    var(--lg-rim-lo) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Optical Frosted Content Card (zero GPU backdrop-filter cost) */
+.glass-card {
+  background: var(--card-surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    background var(--dur-fast) ease,
+    box-shadow var(--dur-med) var(--ease-spring);
+}
+
+.glass-card.is-interactive:hover {
+  background: var(--card-surface-hover);
+  transform: translateY(-2px);
+}
+
+/* Tier 1 — Single-Bubble Liquid Segmented Control */
+.seg-liquid {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  --seg-pad: 4px;
+  --seg-r: var(--r-pill);
+  --seg-x: 0px;
+  --seg-w: 0px;
+  --pill-tx: 0px;
+  --pill-ty: 0px;
+  --pill-scale: 1;
+  --thumb-tx: 0px;
+  --thumb-ty: 0px;
+  --thumb-sx: 1;
+  --thumb-sy: 1;
+  --thumb-mx: 50%;
+  --thumb-my: 50%;
+  transform: translate3d(var(--pill-tx), var(--pill-ty), 0) scale(var(--pill-scale));
+  transition: transform 340ms var(--ease-liquid), box-shadow var(--dur-med) ease;
+}
+
+.seg-liquid.is-dock-fixed {
+  touch-action: none;
+}
+
+.seg-liquid.is-pill-tracking {
+  transition: transform 75ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow var(--dur-fast) ease;
+}
+
+.seg-thumb {
+  position: absolute;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: 0;
+  width: var(--seg-w);
+  border-radius: var(--seg-r);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(var(--seg-x), 0, 0);
+  transition: transform 320ms var(--ease-liquid), width 320ms var(--ease-liquid);
+  will-change: transform, width;
+}
+
+.seg-liquid.is-seg-ready .seg-thumb { opacity: 1; }
+.seg-liquid.is-seg-instant .seg-thumb { transition: none !important; }
+
+.seg-thumb-lens {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--seg-thumb);
+  box-shadow: var(--seg-thumb-shadow);
+  transform: translate3d(var(--thumb-tx), var(--thumb-ty), 0) scale(var(--thumb-sx), var(--thumb-sy));
+  transition:
+    transform 340ms var(--ease-liquid),
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.seg-thumb-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  --mx: var(--thumb-mx);
+  --my: var(--thumb-my);
+  background: var(--lg-spot-press);
+  transition: opacity 180ms ease;
+}
+
+.seg-liquid.is-pill-tracking .seg-thumb-lens {
+  transition:
+    transform 75ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 110ms ease,
+    box-shadow 110ms ease;
+}
+
+.seg-liquid.is-thumb-inflated .seg-thumb-lens {
+  background: var(--lg-thumb-press);
+  box-shadow: var(--lg-thumb-press-shadow);
+}
+
+.seg-liquid.is-thumb-inflated .seg-thumb-lens::after { opacity: 1; }
+
+/* Tier 2 — Brand-Accent Tactile Primary CTA */
+.liquid-tactile--accent {
+  position: relative;
+  isolation: isolate;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: background-color var(--dur-fast) ease, transform 220ms var(--ease-liquid);
+}
+
+.liquid-tactile--accent:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px) scale(1.012);
+}
+
+.liquid-tactile--accent:active {
+  transform: scale(0.985);
+}
+
+/* Tier 2 — Neutral Frosted Secondary Button & Pebble */
+.liquid-tactile--subtle {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    transform 220ms var(--ease-liquid);
+}
+
+.liquid-tactile--subtle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px) scale(1.012);
+}
+
+.liquid-tactile--subtle:active {
+  transform: scale(0.98);
+}
+
+/* Optical Pill / Chip */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-2);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.glass-pill:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--ink-1);
+}
+
+/* Mobile bottom dock scrim */
+.mobile-dock-scrim {
+  background: linear-gradient(180deg, transparent 0%, var(--bottom-fade) 72%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  html[data-theme="dark"] {
+    --lg-blur: 0px;
+    --lg-fill: #1c1c1e;
+    --card-surface: #1c1c1e;
+    --card-surface-hover: #262629;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .seg-liquid {
+    --pill-tx: 0px !important;
+    --pill-ty: 0px !important;
+    --pill-scale: 1 !important;
+    --thumb-tx: 0px !important;
+    --thumb-ty: 0px !important;
+    --thumb-sx: 1 !important;
+    --thumb-sy: 1 !important;
+  }
 }

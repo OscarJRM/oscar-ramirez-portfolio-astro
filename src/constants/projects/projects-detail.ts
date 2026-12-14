@@ -46,18 +46,14 @@ export const PROJECTS_DETAIL_DATA: DetailedProject[] = [
       ],
     },
     links: {
-      demo: "https://example.com/revo",
-      github: "https://github.com/example/revo",
+      demo: "https://gestion-de-vehiculos.vercel.app",
+      github: "https://github.com/OscarJRM/GestionDeVehiculos",
     },
-    collaborators: [
-      { name: "Alex Johnson", role: "Frontend Developer", github: "https://github.com/alexj" },
-      { name: "Maria Garcia", role: "UI/UX Designer", linkedin: "https://linkedin.com/in/mariag" },
-    ],
   },
   {
     id: "ecua_ticket",
-    title: "ecua_ticket",
-    shortDescription: "AI landing template with accent animations and a strong visual identity, optimized for conversions.",
+    title: "En Ruta App (EcuaTicket)",
+    shortDescription: "Bus ticket booking platform with route search, seat selection, and responsive web UI.",
     technicalStack: {
       frontend: [
         { name: "React", description: "SPA-like interactions", icon: FaReact },
@@ -81,17 +77,13 @@ export const PROJECTS_DETAIL_DATA: DetailedProject[] = [
       ],
     },
     links: {
-      demo: "https://example.com/najmai",
-      github: "https://github.com/example/najmai",
+      github: "https://github.com/OscarJRM",
     },
-    collaborators: [
-      { name: "Sam Smith", role: "Full Stack Developer", github: "https://github.com/sams" },
-    ],
   },
   {
     id: "savings_goals",
-    title: "savings_goals",
-    shortDescription: "Elegant portfolio template with grid gallery and smooth transitions.",
+    title: "Savings Goals Simulator",
+    shortDescription: "Full-stack financial goals application with user accounts, progress tracking, automated email reminders, and PDF reports.",
     technicalStack: {
       frontend: [
         { name: "React", description: "UI components", icon: FaReact },
@@ -125,18 +117,14 @@ export const PROJECTS_DETAIL_DATA: DetailedProject[] = [
       ],
     },
     links: {
-      demo: "https://example.com/stabraq",
-      github: "https://github.com/example/stabraq",
+      demo: "https://saving-goals-app-1-fld9.vercel.app",
+      github: "https://github.com/OscarJRM/saving-goals-app-v1",
     },
-    collaborators: [
-      { name: "Chris Lee", role: "Backend Developer", github: "https://github.com/chrisl" },
-      { name: "Pat Taylor", role: "DevOps Engineer" },
-    ],
   },
   {
     id: "website",
-    title: "website",
-    shortDescription: "Task management concept with AI assistance and minimal UX.",
+    title: "Web Platform",
+    shortDescription: "Full-stack web application focused on clean UI, responsive layouts, and fast navigation.",
     technicalStack: {
       frontend: [
         { name: "React", description: "Components", icon: FaReact },
@@ -154,12 +142,7 @@ export const PROJECTS_DETAIL_DATA: DetailedProject[] = [
       ],
     },
     links: {
-      demo: "https://example.com/taskai",
-      github: "https://github.com/example/taskai",
+      github: "https://github.com/OscarJRM",
     },
-    collaborators: [
-      { name: "Jordan Brown", role: "Product Manager" },
-      { name: "Casey White", role: "Frontend Developer", github: "https://github.com/caseyw" },
-    ],
   },
 ];

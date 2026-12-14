@@ -35,8 +35,8 @@ export default function AboutMeComponent({ data, index }: AboutMeComponentProps)
       }}
       className="mb-8"
     >
-      <Card className="transition-all duration-300 group">
-        <CardBody className="p-8">
+      <Card className="glass-card transition-all duration-300 group">
+        <CardBody className="p-5 sm:p-8">
           {/* Layout con imagen */}
           {data.imageUrl ? (
             <motion.div 
@@ -97,7 +97,7 @@ export default function AboutMeComponent({ data, index }: AboutMeComponentProps)
                         <Chip 
                           variant="flat"
                           key={tagIndex}
-                          className="bg-gray-800 text-gray-200 border border-gray-700 hover:border-primary-color transition-colors"
+                          className="glass-pill"
                         >
                           {tag}
                         </Chip>

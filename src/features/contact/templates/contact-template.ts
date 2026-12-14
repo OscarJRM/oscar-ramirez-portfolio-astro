@@ -102,7 +102,7 @@ export const createContactEmailTemplate = (data: ContactFormData): string => {
         <div class="container">
             <div class="header">
                 <h1>Nuevo Mensaje de Contacto</h1>
-                <p>Portfolio de Emilia Galarza</p>
+                <p>Portfolio de Oscar Ramirez</p>
             </div>
             
             <div class="content">
@@ -235,7 +235,7 @@ export const createAutoReplyTemplate = (name: string): string => {
                 <p>¡Que tengas un excelente día!</p>
                 
                 <div class="signature">
-                    <strong>Emilia Galarza</strong><br>
+                    <strong>Oscar Ramirez</strong><br>
                 </div>
             </div>
             

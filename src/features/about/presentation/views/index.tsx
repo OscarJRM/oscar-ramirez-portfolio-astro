@@ -8,7 +8,7 @@ export default function About_Feature() {
   const isTitleInView = useInView(titleRef, { once: true, margin: "-100px" });
 
   return (
-    <section className="pb-16 px-12 bg-black">
+    <section className="pb-16 md:px-6">
       <div className="max-w-6xl mx-auto">        
         {/* Título principal */}
         <motion.div 
@@ -16,7 +16,7 @@ export default function About_Feature() {
           initial={{ opacity: 0, y: -20 }}
           animate={isTitleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-left mb-12 px-4"
+          className="text-left mb-8 sm:mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             About <span className="text-primary-color">Me</span>
@@ -24,7 +24,7 @@ export default function About_Feature() {
         </motion.div>
 
         {/* Grid de cards About Me*/}
-        <div className="px-4">
+        <div>
           {ABOUT_ME_DATA.map((aboutItem, index) => (
             <AboutMeComponent 
               key={index}
