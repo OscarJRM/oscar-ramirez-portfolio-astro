@@ -3,14 +3,13 @@ import RecentProjects from "../../../hero/presentation/components/RecentProjects
 import ProjectDetailFeature from "./detail";
 import type { DetailedProject } from "../../types/project-detail.interface";
 import { PROJECTS_DETAIL_DATA } from "../../../../constants/projects/projects-detail";
-import ProfileCard from "../../../../components/profile_card";
 
 interface ProjectsPageFeatureProps {
   initialProjectId?: string;
   onNavigate?: (section: string) => void;
 }
 
-export default function ProjectsPageFeature({ initialProjectId, onNavigate }: ProjectsPageFeatureProps) {
+export default function ProjectsPageFeature({ initialProjectId }: ProjectsPageFeatureProps) {
   const [selectedProject, setSelectedProject] = useState<DetailedProject | null>(null);
 
   const handleProjectClick = (id: string) => {
@@ -45,10 +44,6 @@ export default function ProjectsPageFeature({ initialProjectId, onNavigate }: Pr
 
   return (
     <div>
-      {/* Match Hero's mobile spacing and profile card */}
-      <div className="mb-6 md:hidden">
-        <ProfileCard onNavigate={onNavigate} />
-      </div>
       {content}
     </div>
   );
