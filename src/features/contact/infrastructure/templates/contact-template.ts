@@ -134,7 +134,7 @@ export const createContactEmailTemplate = (data: ContactFormData): string => {
         <div class="container">
             <div class="header">
                 <h1>✨ Nuevo Mensaje</h1>
-                <p>Portfolio de Emilia Galarza</p>
+                <p>Portfolio de Oscar Ramirez</p>
             </div>
             
             <div class="content">
@@ -164,7 +164,7 @@ export const createContactEmailTemplate = (data: ContactFormData): string => {
             
             <div class="footer">
                 <div class="signature">
-                    <h3>Emilia Galarza</h3>
+                    <h3>Oscar Ramirez</h3>
                     <p>Portfolio Profesional</p>
                 </div>
                 <p>Recibido el ${new Date().toLocaleString('es-ES', {
@@ -311,8 +311,8 @@ export const createAutoReplyTemplate = (name: string): string => {
             
             <div class="footer">
                 <div class="signature">
-                    <h3>Emilia Galarza</h3>
-                    <p>Desarrolladora & Diseñadora</p>
+                    <h3>Oscar Ramirez</h3>
+                    <p>Full-Stack Software Developer</p>
                 </div>
                 <p>Este es un mensaje automático. Por favor, no respondas a este email.</p>
             </div>

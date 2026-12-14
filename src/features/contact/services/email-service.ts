@@ -33,7 +33,7 @@ export class EmailService {
       // Enviar email principal (a ti)
       console.log('=== Enviando email PRINCIPAL ===');
       console.log('De:', this.fromEmail);
-      console.log('Para:', this.toEmail, '(este debería ser TU email - Emilia)');
+      console.log('Para:', this.toEmail, '(este debería ser TU email - Oscar)');
       console.log('Asunto: Nuevo mensaje de contacto');
       console.log('Template: createContactEmailTemplate (mensaje del usuario)');
       console.log('Datos del formulario:', { name: formData.name, email: formData.email });
@@ -58,7 +58,7 @@ export class EmailService {
       await this.emailProvider.sendMail({
         from: this.fromEmail,
         to: formData.email,
-        subject: '✨ Gracias por contactarme - Emilia Galarza',
+        subject: '✨ Gracias por contactarme - Oscar Ramirez',
         html: createAutoReplyTemplate(formData.name),
       });
 

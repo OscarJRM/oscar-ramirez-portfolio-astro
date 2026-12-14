@@ -84,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
     const replyMailDetails = {
       from: fromEmail,
       to: formData.email,
-      subject: '✨ Gracias por contactarme - Emilia Galarza',
+      subject: '✨ Gracias por contactarme - Oscar Ramirez',
       html: createAutoReplyTemplate(formData.name),
     };
     */
