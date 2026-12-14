@@ -3,7 +3,7 @@ import { SiGithub, SiLinkedin } from "react-icons/si";
 export const PROFILE_CARD_DATA: profile_card = 
   {
     name: "Oscar Ramirez",
-    bio: "💻 Software Developer | Building Foundations in Full-Stack Development ⚡",
+    bio: "Full-Stack Engineer | Angular & NestJS | Web Applications & REST APIs",
     avatar: "/images/avatar_profile.png",
     location: "Ambato, Ecuador",
     socialLinks: [

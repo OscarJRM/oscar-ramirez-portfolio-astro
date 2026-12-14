@@ -5,6 +5,7 @@ import { Image } from "@heroui/react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { FaDownload } from "react-icons/fa";
+import { MapPin } from "lucide-react";
 
 interface ProfileCardProps {
   onNavigate?: (section: string) => void;
@@ -70,8 +71,9 @@ export default function Profile_Card({ onNavigate }: ProfileCardProps) {
                 animate={isInView ? { y: 0, opacity: 1 } : { y: 10, opacity: 0 }}
                 transition={{ delay: 0.5 }}
               >
-                <span className="flex items-center gap-2">
-                  <span>📍</span> {PROFILE_CARD_DATA.location}
+                <span className="flex items-center gap-1.5">
+                  <MapPin size={15} className="text-[var(--accent)] shrink-0" aria-hidden="true" />
+                  <span>{PROFILE_CARD_DATA.location}</span>
                 </span>
                 <span className="hidden md:inline text-gray-600">•</span>
                 <div className="flex gap-4">
