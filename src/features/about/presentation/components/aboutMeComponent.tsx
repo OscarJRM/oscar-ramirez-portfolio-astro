@@ -36,7 +36,7 @@ export default function AboutMeComponent({ data, index }: AboutMeComponentProps)
       className="mb-8"
     >
       <Card className="transition-all duration-300 group">
-        <CardBody className="p-8">
+        <CardBody className="p-5 sm:p-8">
           {/* Layout con imagen */}
           {data.imageUrl ? (
             <motion.div 

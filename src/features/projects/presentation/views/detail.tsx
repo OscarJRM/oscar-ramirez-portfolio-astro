@@ -23,7 +23,7 @@ export default function ProjectDetailFeature({ project, onBack }: ProjectDetailF
   }, [project.id]);
 
   return (
-    <section className="pb-16 px-12 bg-black" ref={ref}>
+    <section className="pb-16 md:px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">
         {/* Back Button */}
         <motion.div

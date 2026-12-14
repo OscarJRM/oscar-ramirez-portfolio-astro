@@ -17,20 +17,20 @@ export default function RecentProjects({ data, onProjectClick }: RecentProjectsP
   const projects = data ?? RECENT_PROJECTS_DATA;
 
   return (
-    <section className="pb-16 px-12 bg-black" ref={ref}>
+    <section className="pb-16 md:px-6" ref={ref}>
       <div className="max-w-6xl mx-auto">        
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-left mb-12 px-4"
+          className="text-left mb-8 sm:mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Featured <span className="text-primary-color">Projects</span>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {projects.map((project, index) => (
             <motion.div
               key={index}

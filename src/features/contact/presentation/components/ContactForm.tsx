@@ -54,13 +54,13 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="pb-16 px-4 md:px-12 bg-black">
+    <section className="pb-16 md:px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-center mb-12 px-4"
+          className="text-center mb-8 sm:mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Get in <span className="text-primary-color">Touch</span>
@@ -75,7 +75,7 @@ export default function ContactForm() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="px-4 mb-12"
+          className="mb-12"
         >
           <Card className="transition-all duration-300 bg-gray-900/50 border border-gray-800">
             <CardBody className="p-6 md:p-8">

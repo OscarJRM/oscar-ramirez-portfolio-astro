@@ -30,8 +30,8 @@ export default function Skills() {
     };
 
     return (
-        <div className="w-full max-w-6xl mx-auto px-4 md:px-12 mb-20">
-            <div className="flex items-center justify-between mb-8 px-4">
+        <div className="w-full max-w-6xl mx-auto md:px-6 mb-16 sm:mb-20">
+            <div className="flex items-center justify-between mb-6 sm:mb-8">
                 <div className="text-left">
                     <h2 className="text-3xl md:text-4xl font-bold">
                         My <span className="text-primary-color">Skills</span>
