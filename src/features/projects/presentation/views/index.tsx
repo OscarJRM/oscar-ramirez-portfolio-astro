@@ -7,9 +7,13 @@ import { PROJECTS_DETAIL_DATA } from "../../../../constants/projects/projects-de
 interface ProjectsPageFeatureProps {
   initialProjectId?: string;
   onNavigate?: (section: string) => void;
+  onClearInitialProject?: () => void;
 }
 
-export default function ProjectsPageFeature({ initialProjectId }: ProjectsPageFeatureProps) {
+export default function ProjectsPageFeature({
+  initialProjectId,
+  onClearInitialProject,
+}: ProjectsPageFeatureProps) {
   const [selectedProject, setSelectedProject] = useState<DetailedProject | null>(null);
 
   const handleProjectClick = (id: string) => {
@@ -24,16 +28,24 @@ export default function ProjectsPageFeature({ initialProjectId }: ProjectsPageFe
 
   const handleBack = () => {
     setSelectedProject(null);
+    onClearInitialProject?.();
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
   };
 
   useEffect(() => {
-    if (initialProjectId && !selectedProject) {
-      handleProjectClick(initialProjectId);
+    if (initialProjectId) {
+      const project = PROJECTS_DETAIL_DATA.find(p => p.id === initialProjectId);
+      if (project) {
+        setSelectedProject(project);
+        if (typeof window !== 'undefined') {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }
+      }
+      onClearInitialProject?.();
     }
-  }, [initialProjectId]);
+  }, [initialProjectId, onClearInitialProject]);
 
   const content = useMemo(() => {
     if (selectedProject) {
